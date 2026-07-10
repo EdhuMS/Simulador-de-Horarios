@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📚 Simulador de Horarios
+# Simulador de Horarios
 
 **Creador y simulador de horarios de clases universitarias**
 
