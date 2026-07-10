@@ -9,11 +9,25 @@ const DAY_ABB: Record<Day, string> = {
   JUEVES: 'Jue', VIERNES: 'Vie', SÁBADO: 'Sáb',
 }
 
-export default function CourseGroupList() {
+export default function CourseGroupList({ shiftFilter }: { shiftFilter: 'all' | 'morning' | 'afternoon' | 'night' }) {
   const { state, dispatch } = useSchedule()
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
 
-  const groups = state.courses.reduce<Record<string, { name: string; courses: Course[] }>>((acc, c) => {
+  const filteredCourses = shiftFilter === 'all'
+    ? state.courses
+    : state.courses.filter(c =>
+        c.sessions.some(s => {
+          const [h, m] = s.startTime.split(':').map(Number)
+          const minutes = h * 60 + m
+          switch (shiftFilter) {
+            case 'morning': return minutes >= 480 && minutes <= 720
+            case 'afternoon': return minutes > 720 && minutes <= 1080
+            case 'night': return minutes > 1080
+          }
+        })
+      )
+
+  const groups = filteredCourses.reduce<Record<string, { name: string; courses: Course[] }>>((acc, c) => {
     if (!acc[c.code]) acc[c.code] = { name: c.name, courses: [] }
     acc[c.code].courses.push(c)
     return acc
@@ -26,9 +40,7 @@ export default function CourseGroupList() {
     .filter((c): c is Course => c !== undefined)
 
   function selectedInGroup(code: string): string | null {
-    const g = groups[code]
-    if (!g) return null
-    return g.courses.find(c => selectedIds.has(c.id))?.id ?? null
+    return state.courses.find(c => c.code === code && selectedIds.has(c.id))?.id ?? null
   }
 
   function isConflicting(course: Course): boolean {

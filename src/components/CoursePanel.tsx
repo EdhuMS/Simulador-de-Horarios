@@ -1,7 +1,17 @@
+import { useState } from 'react'
 import { useSchedule } from '../store'
 import CourseForm from './CourseForm'
 import CourseGroupList from './CourseGroupList'
 import { IconPlus, IconClose } from './Icons'
+
+type Shift = 'all' | 'morning' | 'afternoon' | 'night'
+
+const SHIFTS: { value: Shift; label: string }[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'morning', label: 'Mañana' },
+  { value: 'afternoon', label: 'Tarde' },
+  { value: 'night', label: 'Noche' },
+]
 
 interface Props {
   onClose?: () => void
@@ -9,6 +19,7 @@ interface Props {
 
 export default function CoursePanel({ onClose }: Props) {
   const { state, dispatch } = useSchedule()
+  const [shift, setShift] = useState<Shift>('all')
   const showForm = state.editingCourseId != null
   const editingCourse = state.editingCourseId
     ? state.courses.find(c => c.id === state.editingCourseId) ?? null
@@ -45,11 +56,29 @@ export default function CoursePanel({ onClose }: Props) {
         )}
       </div>
 
+      {!showForm && (
+        <div className="px-2.5 pt-2.5 pb-0 flex gap-1 overflow-x-auto scrollbar-none">
+          {SHIFTS.map(s => (
+            <button
+              key={s.value}
+              onClick={() => setShift(s.value)}
+              className={`shrink-0 text-xs px-2.5 py-1 rounded-full font-medium transition-colors ${
+                shift === s.value
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'bg-white text-slate-500 border border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="flex-1 overflow-y-auto overscroll-contain p-2.5 space-y-2.5">
         {showForm ? (
           <CourseForm editingCourse={editingCourse} onClose={handleCloseForm} />
         ) : (
-          <CourseGroupList />
+          <CourseGroupList shiftFilter={shift} />
         )}
       </div>
     </aside>
