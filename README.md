@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Simulador de Horarios
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Creador y simulador de horarios de clases universitarias. Permite gestionar cursos, secciones y horarios con validación en tiempo real de cruces.
 
-Currently, two official plugins are available:
+## Despliegue
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[https://simulador-de-horarios.vercel.app](https://simulador-de-horarios.vercel.app)
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Tailwind CSS 4
+- Vite
+- Vercel (deploy)
 
-## Expanding the Oxlint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- CRUD de cursos con múltiples secciones y sesiones
+- Validación en vivo de cruces de horario
+- Panel lateral redimensionable
+- Diseño responsive (móvil, tablet, desktop)
+- Persistencia en localStorage
+- Guardado y carga de horarios
