@@ -1,23 +1,85 @@
-# Simulador de Horarios
+<div align="center">
 
-Creador y simulador de horarios de clases universitarias. Permite gestionar cursos, secciones y horarios con validación en tiempo real de cruces.
+# 📚 Simulador de Horarios
 
-## Despliegue
+**Creador y simulador de horarios de clases universitarias**
 
-[https://simulador-de-horarios.vercel.app](https://simulador-de-horarios.vercel.app)
+[![Vercel](https://img.shields.io/badge/deploy-vercel-000?logo=vercel)](https://simulador-de-horarios.vercel.app)
+[![React](https://img.shields.io/badge/react-19-61DAFB?logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/typescript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/tailwind-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite)](https://vitejs.dev)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## Tecnologías
+</div>
 
-- React 19 + TypeScript
-- Tailwind CSS 4
-- Vite
-- Vercel (deploy)
+## 🚀 Demo
 
-## Funcionalidades
+**→ [simulador-de-horarios.vercel.app](https://simulador-de-horarios.vercel.app)**
 
-- CRUD de cursos con múltiples secciones y sesiones
-- Validación en vivo de cruces de horario
-- Panel lateral redimensionable
-- Diseño responsive (móvil, tablet, desktop)
-- Persistencia en localStorage
-- Guardado y carga de horarios
+## ✨ Funcionalidades
+
+| Funcionalidad | Descripción |
+|---|---|
+| **Gestión de cursos** | Crear, editar y eliminar cursos con múltiples secciones y sesiones (día + horario) |
+| **Selector inteligente** | Cursos agrupados por código con acordeón expandible. Cada sección se agrega al tablero con un clic |
+| **Validación en vivo** | Las secciones con **cruce de horario** o del **mismo curso** se deshabilitan automáticamente |
+| **Tablero visual** | Grilla Lun–Sáb 8:00–22:00 con bloques que muestran nombre, sección, horario y profesor |
+| **Panel redimensionable** | Arrastra el borde del panel lateral para ajustar su ancho (mín 200px, máx 1/3 de pantalla) |
+| **Responsive** | Diseño adaptativo: drawer overlay en móvil, sidebar en desktop |
+| **Persistencia** | Los cursos y horarios se guardan automáticamente en localStorage |
+| **Guardar/Cargar horarios** | Guarda combinaciones de cursos con nombre personalizado y recárgalas después |
+| **Datos semilla** | 38 secciones de 7 cursos precargados listos para simular |
+
+## 🛠️ Stack
+
+- **React 19** con TypeScript 6
+- **Tailwind CSS 4** para estilos
+- **Vite 8** como bundler
+- **Vercel** para despliegue continuo
+
+## 📦 Instalación local
+
+```bash
+git clone https://github.com/EdhuMS/Simulador-de-Horarios.git
+cd Simulador-de-Horarios
+npm install
+npm run dev
+```
+
+## 🧪 Comandos
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Inicia servidor de desarrollo |
+| `npm run build` | Compila TypeScript + build de Vite |
+| `npm run preview` | Previsualiza el build local |
+| `npm run lint` | Ejecuta Oxlint |
+
+## 🔄 CI/CD
+
+Cada push a `master` despliega automáticamente en Vercel.
+
+## 📁 Estructura
+
+```
+src/
+├── components/        # Componentes React
+│   ├── CourseForm.tsx       # Formulario crear/editar curso
+│   ├── CourseGroupList.tsx  # Acordeón de cursos agrupados
+│   ├── CoursePanel.tsx      # Panel lateral
+│   ├── ResizableSidebar.tsx # Sidebar con drag para redimensionar
+│   ├── ScheduleBoard.tsx    # Tablero de horarios
+│   ├── ScheduleModal.tsx    # Modal guardar/cargar
+│   ├── Toolbar.tsx          # Barra superior
+│   └── Icons.tsx            # Iconos SVG inline
+├── data/
+│   └── seed.ts              # Datos de ejemplo
+├── utils/
+│   └── conflicts.ts         # Detección de cruces
+├── types.ts                 # Interfaces compartidas
+├── store.tsx                # Context + Reducer + localStorage
+├── App.tsx                  # Layout principal
+├── index.css                # Estilos globales
+└── main.tsx                 # Entry point
+```
