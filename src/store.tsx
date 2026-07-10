@@ -81,7 +81,7 @@ function loadState(): ScheduleState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as ScheduleState
-      if (parsed.courses && parsed.courses.length > 0) return parsed
+      if (parsed.courses && parsed.courses.length > 0) return { ...parsed, editingCourseId: null, error: null }
     }
   } catch { /* ignore */ }
   return { courses: SEED_COURSES, selectedCourseIds: [], savedSchedules: [], editingCourseId: null, error: null }

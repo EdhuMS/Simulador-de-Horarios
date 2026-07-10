@@ -9,7 +9,7 @@ interface Props {
 
 export default function CoursePanel({ onClose }: Props) {
   const { state, dispatch } = useSchedule()
-  const showForm = state.editingCourseId !== null
+  const showForm = state.editingCourseId != null
   const editingCourse = state.editingCourseId
     ? state.courses.find(c => c.id === state.editingCourseId) ?? null
     : null
