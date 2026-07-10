@@ -1,20 +1,30 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import CoursePanel from './CoursePanel'
 
 const MIN_WIDTH = 200
+const DEFAULT_WIDTH = 280
 
 export default function ResizableSidebar() {
   const [width, setWidth] = useState(() => {
     const saved = localStorage.getItem('sidebar-width')
-    if (!saved) return 256
+    if (!saved) return DEFAULT_WIDTH
     const parsed = Number(saved)
     return Math.min(parsed, window.innerWidth / 3, window.innerWidth - MIN_WIDTH)
   })
+  const [isLg, setIsLg] = useState(() => window.innerWidth >= 1024)
   const isResizing = useRef(false)
   const startX = useRef(0)
   const startW = useRef(0)
   const widthRef = useRef(width)
   widthRef.current = width
+
+  useEffect(() => {
+    function handleResize() {
+      setIsLg(window.innerWidth >= 1024)
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   useEffect(() => {
     function onResize() {
@@ -24,7 +34,8 @@ export default function ResizableSidebar() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  function handleMouseDown(e: React.MouseEvent) {
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    if (!isLg) return
     isResizing.current = true
     startX.current = e.clientX
     startW.current = width
@@ -33,7 +44,7 @@ export default function ResizableSidebar() {
     document.body.style.userSelect = 'none'
     document.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('mouseup', handleMouseUp)
-  }
+  }, [isLg, width])
 
   function handleMouseMove(e: MouseEvent) {
     if (!isResizing.current) return
@@ -53,16 +64,21 @@ export default function ResizableSidebar() {
   }
 
   return (
-    <div className="relative h-full hidden md:flex" style={{ width: `${width}px`, minWidth: `${MIN_WIDTH}px` }}>
+    <div
+      className="relative h-full hidden md:flex max-lg:w-72"
+      style={{ width: isLg ? `${width}px` : undefined, minWidth: `${MIN_WIDTH}px` }}
+    >
       <CoursePanel />
-      {/* Drag handle */}
-      <div
-        className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize z-30 group"
-        onMouseDown={handleMouseDown}
-      >
-        <div className="absolute inset-y-0 -left-1 -right-1" />
-        <div className="absolute inset-y-0 left-0 w-0.5 bg-transparent group-hover:bg-indigo-400 group-active:bg-indigo-500 transition-colors" />
-      </div>
+      {/* Drag handle — solo en pantallas grandes */}
+      {isLg && (
+        <div
+          className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize z-30 group"
+          onMouseDown={handleMouseDown}
+        >
+          <div className="absolute inset-y-0 -left-1 -right-1" />
+          <div className="absolute inset-y-0 left-0 w-0.5 bg-transparent group-hover:bg-indigo-400 group-active:bg-indigo-500 transition-colors" />
+        </div>
+      )}
     </div>
   )
 }

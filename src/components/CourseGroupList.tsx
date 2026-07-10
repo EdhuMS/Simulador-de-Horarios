@@ -137,9 +137,27 @@ export default function CourseGroupList({ shiftFilter }: { shiftFilter: 'all' | 
                             Sec {course.section}
                           </span>
                           {isSelected && (
-                            <span className="text-[10px] bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full font-medium">
+                            <span className="text-[10px] bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full font-medium whitespace-nowrap">
                               En tablero
                             </span>
+                          )}
+                          {!isDisabled && (
+                            <div className="ml-auto flex gap-1 opacity-0 touch:opacity-100 group-hover:opacity-100 transition-opacity">
+                              <span
+                                onClick={e => { e.stopPropagation(); dispatch({ type: 'SET_EDITING_COURSE', payload: course.id }) }}
+                                className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors cursor-pointer"
+                                title="Editar"
+                              >
+                                <IconEdit className="w-4 h-4" />
+                              </span>
+                              <span
+                                onClick={e => { e.stopPropagation(); dispatch({ type: 'DELETE_COURSE', payload: course.id }) }}
+                                className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors cursor-pointer"
+                                title="Eliminar"
+                              >
+                                <IconTrash className="w-4 h-4" />
+                              </span>
+                            </div>
                           )}
                         </div>
                         <div className="text-[11px] text-slate-500 mt-0.5">
@@ -151,24 +169,6 @@ export default function CourseGroupList({ shiftFilter }: { shiftFilter: 'all' | 
                           <div className="text-[11px] text-slate-400 truncate mt-0.5">{course.professor}</div>
                         )}
                       </div>
-                      {!isDisabled && (
-                        <div className="flex gap-1 shrink-0 opacity-0 cannot-hover:opacity-100 group-hover:opacity-100 transition-opacity mt-0.5">
-                          <span
-                            onClick={e => { e.stopPropagation(); dispatch({ type: 'SET_EDITING_COURSE', payload: course.id }) }}
-                            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors cursor-pointer"
-                            title="Editar"
-                          >
-                            <IconEdit className="w-4 h-4" />
-                          </span>
-                          <span
-                            onClick={e => { e.stopPropagation(); dispatch({ type: 'DELETE_COURSE', payload: course.id }) }}
-                            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors cursor-pointer"
-                            title="Eliminar"
-                          >
-                            <IconTrash className="w-4 h-4" />
-                          </span>
-                        </div>
-                      )}
                     </div>
                   )
                 })}

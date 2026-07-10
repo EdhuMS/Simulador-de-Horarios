@@ -25,11 +25,12 @@
 | **Selector inteligente** | Cursos agrupados por código con acordeón expandible. Cada sección se agrega al tablero con un clic |
 | **Validación en vivo** | Las secciones con **cruce de horario** o del **mismo curso** se deshabilitan automáticamente |
 | **Tablero visual** | Grilla Lun–Sáb 8:00–22:00 con bloques que muestran nombre, sección, horario y profesor |
-| **Panel redimensionable** | Arrastra el borde del panel lateral para ajustar su ancho (mín 200px, máx 1/3 de pantalla) |
-| **Responsive** | Diseño adaptativo: drawer overlay en móvil, sidebar en desktop |
+| **Panel redimensionable** | Arrastra el borde del panel lateral para ajustar su ancho en desktop. En tablets tiene ancho fijo |
+| **Responsive** | Diseño adaptativo: drawer overlay en móvil, sidebar fijo en tablet, sidebar redimensionable en desktop |
 | **Persistencia** | Los cursos y horarios se guardan automáticamente en localStorage |
 | **Guardar/Cargar horarios** | Guarda combinaciones de cursos con nombre personalizado y recárgalas después |
 | **Datos semilla** | 38 secciones de 7 cursos precargados listos para simular |
+| **Cálculo de horas** | Muestra el total de horas académicas (1h académica = 45 min) de los cursos en el tablero |
 
 ## 🛠️ Stack
 
@@ -68,11 +69,11 @@ src/
 │   ├── CourseForm.tsx       # Formulario crear/editar curso
 │   ├── CourseGroupList.tsx  # Acordeón de cursos agrupados
 │   ├── CoursePanel.tsx      # Panel lateral
+│   ├── Icons.tsx            # Iconos SVG inline
 │   ├── ResizableSidebar.tsx # Sidebar con drag para redimensionar
 │   ├── ScheduleBoard.tsx    # Tablero de horarios
 │   ├── ScheduleModal.tsx    # Modal guardar/cargar
-│   ├── Toolbar.tsx          # Barra superior
-│   └── Icons.tsx            # Iconos SVG inline
+│   └── Toolbar.tsx          # Barra superior
 ├── data/
 │   └── seed.ts              # Datos de ejemplo
 ├── utils/

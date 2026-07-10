@@ -19,6 +19,18 @@ function durationInPx(start: string, end: string): number {
   return timeToY(end) - timeToY(start)
 }
 
+function totalAcademicHours(courses: Course[]): number {
+  let totalMinutes = 0
+  for (const c of courses) {
+    for (const s of c.sessions) {
+      const [h1, m1] = s.startTime.split(':').map(Number)
+      const [h2, m2] = s.endTime.split(':').map(Number)
+      totalMinutes += (h2 * 60 + m2) - (h1 * 60 + m1)
+    }
+  }
+  return Math.round((totalMinutes / 45) * 10) / 10
+}
+
 interface CourseBlockProps {
   course: Course
   day: string
@@ -101,6 +113,13 @@ export default function ScheduleBoard() {
           </div>
         ) : (
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="flex items-center justify-end gap-1.5 px-4 py-1.5 border-b border-slate-200 bg-slate-50/80 text-xs text-slate-500">
+              <span className="font-medium text-slate-700">
+                Total: <span className="text-indigo-600 font-bold">{totalAcademicHours(selectedCourses)}</span> h académicas
+              </span>
+              <span className="text-slate-300">·</span>
+              <span>{selectedCourses.length} curso{selectedCourses.length !== 1 ? 's' : ''}</span>
+            </div>
             <div className="flex">
               <div className="w-12 md:w-14 shrink-0 border-r border-slate-200 bg-slate-50/50">
                 <div className="h-10 border-b border-slate-200" />

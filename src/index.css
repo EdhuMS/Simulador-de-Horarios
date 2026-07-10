@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
