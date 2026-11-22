@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/typescript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite)](https://vitejs.dev)
-![Licencia pendiente](https://img.shields.io/badge/licencia-por%20definir-lightgrey)
+[![Licencia MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 </div>
 
@@ -88,7 +88,8 @@ src/
 
 ## 📄 Licencia y alcance de uso
 
-**Pendiente de regularizar.** La insignia anterior indicaba MIT, pero no había un archivo `LICENSE` en el repositorio que estableciera esos términos. Hasta comprobar los derechos del código y de los recursos utilizados, no se afirma que exista una licencia open source. La demostración pública no concede por sí sola permisos generales de redistribución. Las tecnologías y recursos externos conservan sus propias licencias.
+El código original de **Simulador de Horarios** se distribuye bajo la **[licencia MIT](LICENSE)**. Puedes estudiarlo, utilizarlo, modificarlo y distribuirlo, incluso comercialmente, conservando el aviso de copyright y los términos de MIT. Las dependencias y los materiales de terceros conservan sus licencias y derechos específicos.
+
 
 ## 🔐 Privacidad
 
