@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/typescript-6.0-3178C6?logo=typescript)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
 [![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite)](https://vitejs.dev)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Licencia pendiente](https://img.shields.io/badge/licencia-por%20definir-lightgrey)
 
 </div>
 
@@ -59,7 +59,7 @@ npm run dev
 
 ## 🔄 CI/CD
 
-Cada push a `master` despliega automáticamente en Vercel.
+El repositorio utiliza la rama `master`. El despliegue publicado se encuentra en Vercel; la ejecución automática de despliegues depende de la configuración del proyecto en Vercel y no queda demostrada únicamente por este README.
 
 ## 📁 Estructura
 
@@ -84,3 +84,12 @@ src/
 ├── index.css                # Estilos globales
 └── main.tsx                 # Entry point
 ```
+
+
+## 📄 Licencia y alcance de uso
+
+**Pendiente de regularizar.** La insignia anterior indicaba MIT, pero no había un archivo `LICENSE` en el repositorio que estableciera esos términos. Hasta comprobar los derechos del código y de los recursos utilizados, no se afirma que exista una licencia open source. La demostración pública no concede por sí sola permisos generales de redistribución. Las tecnologías y recursos externos conservan sus propias licencias.
+
+## 🔐 Privacidad
+
+Los horarios se guardan en el `localStorage` del navegador. No introduzcas información sensible en equipos compartidos y revisa o borra los datos locales cuando dejes de utilizar el equipo.
