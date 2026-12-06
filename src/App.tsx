@@ -10,10 +10,10 @@ import { IconAlert, IconClose } from './components/Icons'
 function AppContent() {
   const { state, dispatch } = useSchedule()
   const [modal, setModal] = useState<'save' | 'load' | null>(null)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.matchMedia('(min-width: 768px)').matches)
 
   return (
-    <div className="h-screen flex flex-col bg-slate-100">
+    <div className="schedule-app flex h-dvh flex-col">
       <Toolbar
         onSave={() => setModal('save')}
         onLoad={() => setModal('load')}
@@ -34,12 +34,12 @@ function AppContent() {
         </div>
       )}
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="schedule-workspace flex min-h-0 flex-1 overflow-hidden">
         {/* Mobile drawer */}
         {sidebarOpen && (
           <div className="md:hidden fixed inset-0 z-40">
             <div className="fixed inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
-            <aside className="fixed inset-y-0 left-0 w-64 bg-slate-50 z-50 shadow-xl">
+            <aside className="fixed inset-y-0 left-0 w-[min(88vw,22rem)] bg-white z-50 shadow-xl">
               <CoursePanel onClose={() => setSidebarOpen(false)} />
             </aside>
           </div>

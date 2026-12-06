@@ -4,11 +4,11 @@ import { DAYS } from '../types'
 import { useSchedule } from '../store'
 import ConfirmModal from './ConfirmModal'
 
-const PX_PER_HOUR = 84
+const PX_PER_HOUR = 64
 const START_HOUR = 8
 const END_HOUR = 22
 const TOTAL_HOURS = END_HOUR - START_HOUR
-const COL_WIDTH = 150
+const COL_WIDTH = 112
 
 function timeToY(time: string): number {
   const [h, m] = time.split(':').map(Number)
@@ -47,13 +47,15 @@ function CourseBlock({ course, day, onClick }: CourseBlockProps) {
   const finalHeight = Math.max(height, minHeight)
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
-      className="absolute inset-x-0 rounded-lg px-1.5 py-0.5 overflow-hidden cursor-pointer hover:brightness-110 hover:shadow-lg transition-all z-10 border border-white/20 text-white shadow-md mx-0.5"
+      className="schedule-block"
       style={{
         top: `${top}px`,
         height: `${finalHeight}px`,
-        backgroundColor: course.color,
+        backgroundColor: `color-mix(in srgb, ${course.color} 15%, white)`,
+        borderInlineStartColor: course.color,
       }}
       title={`${course.name}\nSec ${course.section}\n${session.startTime}-${session.endTime}\n${course.professor}`}
     >
@@ -65,7 +67,7 @@ function CourseBlock({ course, day, onClick }: CourseBlockProps) {
       {finalHeight > 50 && (
         <div className="text-[11px] leading-tight opacity-70 truncate">{course.professor}</div>
       )}
-    </div>
+    </button>
   )
 }
 
@@ -97,32 +99,20 @@ export default function ScheduleBoard() {
     : null
 
   return (
-    <div className="flex-1 overflow-auto bg-slate-50">
-      <div className="min-w-max p-2 md:p-4">
-        {state.selectedCourseIds.length === 0 ? (
-          <div className="flex items-center justify-center h-64 md:h-80 border-2 border-dashed border-slate-300 rounded-xl bg-white mx-2 md:mx-0">
-            <div className="text-center px-4">
-              <svg className="mx-auto h-10 w-10 md:h-12 md:w-12 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              <p className="mt-2 md:mt-3 text-xs md:text-sm text-slate-400">Selecciona un curso del panel para agregarlo al horario</p>
-            </div>
-          </div>
-        ) : (
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="flex items-center justify-end gap-1.5 px-4 py-1.5 border-b border-slate-200 bg-slate-50/80 text-xs text-slate-500">
-              <span className="font-medium text-slate-700">
-                Total: <span className="text-indigo-600 font-bold">{totalAcademicHours(selectedCourses)}</span> h académicas
-              </span>
-              <span className="text-slate-300">·</span>
-              <span>{selectedCourses.length} curso{selectedCourses.length !== 1 ? 's' : ''}</span>
-            </div>
+    <main className="schedule-main">
+      <div className="schedule-overview">
+        <h2>Mi horario</h2>
+        <dl>
+          <div><dt>Cursos</dt><dd>{selectedCourses.length}</dd></div>
+          <div><dt>Horas académicas</dt><dd>{totalAcademicHours(selectedCourses)}</dd></div>
+        </dl>
+      </div>
+      {selectedCourses.length === 0 && <p className="schedule-hint">Abre el panel de cursos y elige una sección para empezar.</p>}
+      <div className="schedule-scroll" tabIndex={0} aria-label="Tablero semanal">
+        <div className="min-w-max">
             <div className="flex">
               <div className="w-12 md:w-14 shrink-0 border-r border-slate-200 bg-slate-50/50">
-                <div className="h-10 border-b border-slate-200" />
+                <div className="h-12 border-b border-slate-200" />
                 {hourLabels().map(h => (
                   <div
                     key={h}
@@ -135,9 +125,9 @@ export default function ScheduleBoard() {
               </div>
 
               {DAYS.map(day => (
-                <div key={day} className="relative border-r border-slate-200 last:border-r-0" style={{ width: `${COL_WIDTH}px`, minWidth: `${COL_WIDTH}px` }}>
-                  <div className="h-10 border-b border-slate-200 flex items-center justify-center bg-slate-50/50 text-[11px] md:text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                    {day.slice(0, 3)}
+                <div key={day} className="relative border-r border-slate-200 last:border-r-0" style={{ flex: 1, minWidth: COL_WIDTH }}>
+                  <div className="h-12 border-b border-slate-200 flex items-center justify-center bg-slate-50/50 text-[11px] md:text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                    {day}
                   </div>
                   <div className="relative" style={{ height: `${TOTAL_HOURS * PX_PER_HOUR}px` }}>
                     {hourLabels().map(h => (
@@ -159,8 +149,7 @@ export default function ScheduleBoard() {
                 </div>
               ))}
             </div>
-          </div>
-        )}
+        </div>
       </div>
 
       {courseToRemove && (
@@ -171,6 +160,6 @@ export default function ScheduleBoard() {
           onCancel={() => setConfirming(null)}
         />
       )}
-    </div>
+    </main>
   )
 }

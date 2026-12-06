@@ -34,12 +34,12 @@ export default function CoursePanel({ onClose }: Props) {
   }
 
   return (
-    <aside className="w-full shrink-0 border-r border-slate-200 bg-slate-50 flex flex-col h-full overflow-hidden">
-      <div className="p-2.5 border-b border-slate-200 bg-white flex items-center gap-2">
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Cursos</h2>
+    <aside className="course-library w-full shrink-0 flex flex-col h-full overflow-hidden">
+      <div className="p-4 border-b border-indigo-100 bg-white flex items-center gap-2">
+        <h2 className="text-base font-bold tracking-tight text-indigo-950">Cursos</h2>
         {onClose && (
           <button
-            onClick={onClose}
+            onClick={onClose} aria-label="Cerrar cursos"
             className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors md:hidden"
           >
             <IconClose className="w-4 h-4" />
@@ -61,7 +61,7 @@ export default function CoursePanel({ onClose }: Props) {
           {SHIFTS.map(s => (
             <button
               key={s.value}
-              onClick={() => setShift(s.value)}
+              onClick={() => setShift(s.value)} aria-pressed={shift === s.value}
               className={`shrink-0 text-xs px-2.5 py-1 rounded-full font-medium transition-colors ${
                 shift === s.value
                   ? 'bg-indigo-600 text-white shadow-xs'
